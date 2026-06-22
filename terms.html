@@ -1,0 +1,40 @@
+<!-- Emergency Image -->
+<img src="Towing.jpg" alt="Emergency Service" class="service.html" onclick="openModal()">
+
+<link rel="stylesheet" href="terms.css">
+<!-- Terms & Conditions Popup -->
+<div id="termsModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <h2>Terms & Conditions</h2>
+
+        <ul>
+            <li>Service available 24/7 but response time may vary by location.</li>
+            <li>Charges depend on distance and service type.</li>
+            <li>Misuse of SOS system may lead to account restriction.</li>
+            <li>We are not responsible for delays caused by weather or traffic.</li>
+            <li>GPS tracking works only with user permission.</li>
+        </ul>
+
+        <button class="book-btn">Book Service</button>
+    </div>
+</div>
+
+<script>
+function openModal() {
+    document.getElementById("termsModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("termsModal").style.display = "none";
+}
+
+// Close popup when clicking outside
+window.onclick = function(event) {
+    let modal = document.getElementById("termsModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>

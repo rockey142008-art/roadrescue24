@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoadRescue24 Services</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:0;
+}
+
+.preview{
+    padding:40px;
+    text-align:center;
+}
+
+.preview-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.preview-card{
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.preview-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.preview-card img:hover{
+    transform:scale(1.05);
+}
+
+.preview-card h3{
+    margin-top:10px;
+}
+
+/* Modal */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:500px;
+    padding:25px;
+    border-radius:15px;
+    position:relative;
+    animation:popup 0.3s ease;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.book-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#ff5722;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+.book-btn:hover{
+    background:#e64a19;
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:scale(0.7);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+    <header>
+    <div class="logo">🚨 RoadRescue24</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="new.html" class="active">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <a href="sos.html"><button class="emergency-btn">SOS Help</button></a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-box">
+
+        <h1>Our Roadside Services</h1>
+        <p>
+            Fast, reliable and 24/7 emergency vehicle assistance anywhere you need help.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="primary-btn">🚗 Request Service</button>
+            <button class="secondary-btn">📍 Track Support</button>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="preview">
+
+    <h2>What We Offer</h2>
+
+    <div class="preview-grid">
+
+        <div class="preview-card">
+            <img src="Towing.jpg" alt="Towing Service"
+                 onclick="openModal('Towing Service')">
+            <h3>Towing Service</h3>
+        </div>
+
+        <div class="preview-card">
+            <img src="battrry jumpur.jpg" alt="Battery Jump Start"
+                 onclick="openModal('Battery Jump Start')">
+            <h3>Battery Jump Start</h3>
+        </div>
+
+        <div class="preview-card">
+            <img src="repair.jpg" alt="Flat Tyre Repair"
+                 onclick="openModal('Flat Tyre Repair')">
+            <h3>Flat Tyre Repair</h3>
+        </div>
+
+        <div class="preview-card">
+            <img src="fule.jpg" alt="Fuel Delivery"
+                 onclick="openModal('Fuel Delivery')">
+            <h3>Fuel Delivery</h3>
+        </div>
+
+        <div class="preview-card">
+            <img src="mechanical.jpg" alt="Mechanical Repair"
+                 onclick="openModal('Mechanical Repair')">
+            <h3>Mechanical Repair</h3>
+        </div>
+
+        <div class="preview-card">
+            <img src="road fire.jpg" alt="Emergency Road Support"
+                 onclick="openModal('Emergency Road Support')">
+            <h3>Emergency Road Support</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Modal -->
+<div id="termsModal" class="modal">
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <h2 id="serviceTitle"></h2>
+
+        <h3>Terms & Conditions</h3>
+
+        <ul>
+            <li>Service available 24/7.</li>
+            <li>Charges depend on distance and service type.</li>
+            <li>GPS permission may be required.</li>
+            <li>False bookings may result in account restriction.</li>
+            <li>Response time may vary based on traffic and weather.</li>
+        </ul>
+
+        <button class="book-btn" onclick="alert('Service Booked Successfully!')">
+            Book Service
+        </button>
+
+    </div>
+</div>
+
+<script>
+function openModal(serviceName){
+    document.getElementById("serviceTitle").innerText = serviceName;
+    document.getElementById("termsModal").style.display = "flex";
+}
+
+function closeModal(){
+    document.getElementById("termsModal").style.display = "none";
+}
+
+window.onclick = function(event){
+    const modal = document.getElementById("termsModal");
+
+    if(event.target === modal){
+        closeModal();
+    }
+}
+</script>
+<footer>
+    © 2026 RoadRescue24 | 24/7 Emergency Road Help
+</footer>
+</body>
+</html>
